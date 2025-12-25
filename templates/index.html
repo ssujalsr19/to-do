@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock title %}
+
+{% block body %}
+
+<div class="container my-3">
+    <h2>Add Your ToDo</h2>
+    <form action="/" method="POST">
+        <div class="mb-3">
+            <label class="form-label">ToDo Title</label>
+            <input type="text" class="form-control" name="title">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">ToDo Description</label>
+            <input type="text" class="form-control" name="desc">
+        </div>
+        <button type="submit" class="btn btn-dark">Submit</button>
+    </form>
+</div>
+
+<div class="container my-3">
+    <h2>Your ToDo</h2>
+
+    {% if allToDo|length == 0 %}
+    <p>No ToDo Found. Add one!</p>
+    {% else %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Time</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for todo in allToDo %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ todo.title }}</td>
+                <td>{{ todo.desc }}</td>
+                <td>{{ todo.date_created }}</td>
+                <td>
+                    <a href="/update/{{ todo.sno }}" class="btn btn-outline-dark btn-sm">Update</a>
+                    <a href="/delete/{{ todo.sno }}" class="btn btn-outline-dark btn-sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+{% endblock body %}
